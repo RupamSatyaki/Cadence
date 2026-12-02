@@ -1,0 +1,65 @@
+{
+    "id": "routine-hydration-cardio",
+    "title": "Hydration & Cardio Meter",
+    "category": "Health",
+    "description": "Paani ka intake (ml/L) aur outdoor distance (km) track karein",
+    "totalPossiblePoints": 100,
+    "tasks": [
+        {
+            "id": "hc-1",
+            "title": "Daily Water Intake",
+            "type": "meter",
+            "unit": "ml",
+            "stepOptions": [
+                250,
+                500,
+                1000
+            ],
+            "target": 3000,
+            "current": 0,
+            "pointsPerUnit": 0.015,
+            "note": "Target: 3000 ml (3 Liters) per day"
+        },
+        {
+            "id": "hc-2",
+            "title": "Outdoor Walk / Run Distance",
+            "type": "meter",
+            "unit": "km",
+            "stepOptions": [
+                0.5,
+                1,
+                2
+            ],
+            "target": 5,
+            "current": 0,
+            "pointsPerUnit": 8,
+            "note": "Track distance in kilometers"
+        },
+        {
+            "id": "hc-3",
+            "title": "Energy & Mood Check",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 15,
+            "note": "Workout ke baad kaisa feel ho raha hai?",
+            "options": [
+                {
+                    "id": "opt-high",
+                    "label": "High Energy & Fresh",
+                    "points": 15
+                },
+                {
+                    "id": "opt-steady",
+                    "label": "Steady & Normal",
+                    "points": 10
+                },
+                {
+                    "id": "opt-tired",
+                    "label": "Low / Need Rest",
+                    "points": 5
+                }
+            ]
+        }
+    ]
+}

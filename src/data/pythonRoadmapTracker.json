@@ -1,0 +1,250 @@
+{
+    "id": "python-roadmap",
+    "schemaVersion": 2,
+    "title": "Python Engineering & Daily Drills",
+    "category": "Programming",
+    "description": "Phased Python curriculum with curated YouTube topic lectures, 20 daily MCQs (answer-based scoring), and 1 daily coding problem.",
+    "totalPossiblePoints": 100,
+    "rules": [
+        {
+            "id": "rule-py-full-drill",
+            "ifSection": "Daily Drills (20 MCQs + 1 Code)",
+            "condition": "all_complete",
+            "deltaPoints": 5,
+            "reason": "Completed both 20 MCQs & Daily Coding Problem (+5 bonus pts)"
+        }
+    ],
+    "dashboardConfig": {
+        "layoutOrder": [
+            "kpi_grid",
+            "area_overview",
+            "donut_ring",
+            "weekly_bars",
+            "milestone_list"
+        ],
+        "primaryMetricLabel": "Daily Score",
+        "secondaryMetricLabel": "Modules",
+        "weeklyTrend": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "weeklyLabels": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "Today"
+        ],
+        "ringCenterLabel": "PTS"
+    },
+    "tasks": [
+        {
+            "id": "py-p1-topic-select",
+            "section": "Phase 1: Fundamentals & Basics",
+            "title": "Phase 1 Topic & YouTube Lecture",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 10,
+            "note": "Watch topic lecture & verify syntax notes (10 pts)",
+            "options": [
+                {
+                    "id": "p1-vars-types",
+                    "label": "Variables, Data Types & Type Casting (Corey Schafer / Tech With Tim)",
+                    "points": 10
+                },
+                {
+                    "id": "p1-control-flow",
+                    "label": "Conditionals (if/elif/else) & Boolean Logic (freeCodeCamp)",
+                    "points": 10
+                },
+                {
+                    "id": "p1-loops",
+                    "label": "For/While Loops, break/continue & Range Patterns (CS50P)",
+                    "points": 10
+                },
+                {
+                    "id": "p1-functions",
+                    "label": "Functions, *args/**kwargs, Scope & Lambda (Corey Schafer)",
+                    "points": 10
+                }
+            ]
+        },
+        {
+            "id": "py-p1-lecture-url",
+            "section": "Phase 1: Fundamentals & Basics",
+            "title": "Phase 1 YouTube Video Link & Key Takeaway",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 5,
+            "placeholder": "https://youtube.com/watch?v=... | Key takeaway: ...",
+            "note": "Paste watched YouTube lecture URL and 1-line summary (5 pts)"
+        },
+        {
+            "id": "py-p2-topic-select",
+            "section": "Phase 2: Data Structures & OOP",
+            "title": "Phase 2 Core Concept & YouTube Lecture",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 10,
+            "note": "Select today's intermediate topic studied (10 pts)",
+            "options": [
+                {
+                    "id": "p2-lists-tuples",
+                    "label": "Lists, Tuples, Slicing & List Comprehensions (Corey Schafer)",
+                    "points": 10
+                },
+                {
+                    "id": "p2-dicts-sets",
+                    "label": "Dictionaries, Hash Maps & Set Operations (NeetCode Python)",
+                    "points": 10
+                },
+                {
+                    "id": "p2-strings-regex",
+                    "label": "String Formatting (f-strings), Methods & Regex (CS50P)",
+                    "points": 10
+                },
+                {
+                    "id": "p2-oop",
+                    "label": "OOP: Classes, __init__, Inheritance & Dunder Methods (Corey Schafer)",
+                    "points": 10
+                }
+            ]
+        },
+        {
+            "id": "py-p3-topic-select",
+            "section": "Phase 3: Modules, Files & Real-World Python",
+            "title": "Phase 3 Applied Python Topic",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 10,
+            "note": "Applied engineering concepts & standard library (10 pts)",
+            "options": [
+                {
+                    "id": "p3-exceptions",
+                    "label": "Exception Handling (try/except/finally) & Custom Errors",
+                    "points": 10
+                },
+                {
+                    "id": "p3-file-json",
+                    "label": "File I/O (with open), CSV & JSON Parsing (Corey Schafer)",
+                    "points": 10
+                },
+                {
+                    "id": "p3-venv-pip",
+                    "label": "Virtual Environments (venv), pip & Modular Packages",
+                    "points": 10
+                },
+                {
+                    "id": "p3-apis-requests",
+                    "label": "REST APIs with requests, Decorators & Generators",
+                    "points": 10
+                }
+            ]
+        },
+        {
+            "id": "py-daily-mcq-score",
+            "section": "Daily Drills (20 MCQs + 1 Code)",
+            "title": "Daily 20 Python MCQs (Correct Answers)",
+            "type": "meter",
+            "unit": "correct",
+            "stepOptions": [
+                1,
+                5,
+                20
+            ],
+            "target": 20,
+            "current": 0,
+            "pointsPerUnit": 1.5,
+            "note": "1.5 pts per correct answer out of 20 MCQs (20/20 = 30 pts)"
+        },
+        {
+            "id": "py-daily-mcq-review",
+            "section": "Daily Drills (20 MCQs + 1 Code)",
+            "title": "Wrong MCQ Mistake Log",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 5,
+            "placeholder": "e.g. Missed Q7 on mutable default arguments def f(x=[])...",
+            "note": "Note concepts missed in today's 20 MCQs (5 pts)"
+        },
+        {
+            "id": "py-daily-coding-status",
+            "section": "Daily Drills (20 MCQs + 1 Code)",
+            "title": "Daily 1 Coding Challenge Evaluation",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 15,
+            "note": "Points awarded based on test-case accuracy & optimal complexity (15 pts)",
+            "options": [
+                {
+                    "id": "code-optimal",
+                    "label": "All Test Cases Passed + Optimal Time/Space Complexity (15 pts)",
+                    "points": 15
+                },
+                {
+                    "id": "code-brute",
+                    "label": "All Test Cases Passed (Brute Force / Unoptimized) (11 pts)",
+                    "points": 11
+                },
+                {
+                    "id": "code-partial",
+                    "label": "Partial Test Cases Passed / Needed Hint (6 pts)",
+                    "points": 6
+                },
+                {
+                    "id": "code-unsolved",
+                    "label": "Attempted / Reviewed Editorial Only (2 pts)",
+                    "points": 2
+                }
+            ]
+        },
+        {
+            "id": "py-daily-coding-log",
+            "section": "Daily Drills (20 MCQs + 1 Code)",
+            "title": "Coding Problem Title, Approach & Time Complexity",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 5,
+            "placeholder": "Problem: Two Sum / Word Frequency | Approach: HashMap O(n)...",
+            "note": "Log problem name, data structure used & Big-O complexity (5 pts)"
+        },
+        {
+            "id": "py-study-window",
+            "section": "Practice Session & GitHub Audit",
+            "title": "Python Deep Coding Window",
+            "type": "time_range",
+            "unit": "hrs",
+            "startTime": "",
+            "endTime": "",
+            "target": 2,
+            "current": 0,
+            "pointsPerUnit": 2.5,
+            "note": "Target: >= 2.0 hrs focused Python practice (5 pts)"
+        },
+        {
+            "id": "py-github-commit",
+            "section": "Practice Session & GitHub Audit",
+            "title": "GitHub Commit / Script Proof URL",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 5,
+            "placeholder": "https://github.com/RupamSatyaki/LLM-LEARNING/commit/...",
+            "note": "Push daily MCQ notes & coding solution to GitHub (5 pts)"
+        }
+    ]
+}

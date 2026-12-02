@@ -1,0 +1,1315 @@
+[
+    {
+        "day": 1,
+        "phase": "Phase 1: Fundamentals",
+        "topicTitle": "Variables, Memory References & Primitive Data Types",
+        "summary": "Understand how Python names bind to heap objects, dynamic typing, mutability vs immutability, and safe type casting.",
+        "youtubeVideoId": "khKv-8q7YmY",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "21m",
+        "keyTakeaways": [
+            "Variables in Python are references to objects, not fixed memory boxes.",
+            "int, float, str, bool, and tuple are immutable; list, dict, and set are mutable.",
+            "Use isinstance(x, int) instead of type(x) == int for inheritance-safe checks."
+        ],
+        "mcqs": [
+            {
+                "id": "d1-q1",
+                "dayNumber": 1,
+                "topicTag": "Variables & Types",
+                "question": "What is the output of the following Python snippet?",
+                "codeSnippet": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+                "options": [
+                    "[1, 2, 3]",
+                    "[1, 2, 3, 4]",
+                    "TypeError",
+                    "[4]"
+                ],
+                "correctIndex": 1,
+                "explanation": "Both 'a' and 'b' point to the same mutable list object in memory, so mutating 'b' mutates 'a'."
+            },
+            {
+                "id": "d1-q2",
+                "dayNumber": 1,
+                "topicTag": "Data Types",
+                "question": "What does type(10 / 2) evaluate to in Python 3?",
+                "options": [
+                    "<class 'int'>",
+                    "<class 'float'>",
+                    "<class 'decimal'>",
+                    "<class 'number'>"
+                ],
+                "correctIndex": 1,
+                "explanation": "True division (/) in Python 3 always returns a float (5.0), whereas floor division (//) returns an int."
+            },
+            {
+                "id": "d1-q3",
+                "dayNumber": 1,
+                "topicTag": "Boolean Logic",
+                "question": "Which of the following evaluates to False in a boolean context?",
+                "options": [
+                    "'False'",
+                    "[0]",
+                    "''",
+                    "-1"
+                ],
+                "correctIndex": 2,
+                "explanation": "An empty string '' is falsy. Non-empty strings like 'False' and non-empty lists like [0] are truthy."
+            },
+            {
+                "id": "d1-q4",
+                "dayNumber": 1,
+                "topicTag": "Type Casting",
+                "question": "What happens when you execute int('3.9') in Python?",
+                "options": [
+                    "Returns 3",
+                    "Returns 4",
+                    "Raises ValueError",
+                    "Raises TypeError"
+                ],
+                "correctIndex": 2,
+                "explanation": "int() cannot directly parse a float-formatted string; you must call int(float('3.9'))."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d1-code",
+            "title": "Smart Type & Memory Inspector",
+            "difficulty": "Easy",
+            "problemStatement": "Write a function `inspect_values(items: list)` that takes a list of mixed values and returns a dictionary counting how many items are `'int'`, `'float'`, `'str'`, `'bool'`, and `'other'`. Note: `bool` is a subclass of `int` in Python, so count booleans separately from integers.",
+            "exampleInput": "[10, True, 'hello', 3.14, False, [1, 2], 42]",
+            "exampleOutput": "{'int': 2, 'float': 1, 'str': 1, 'bool': 2, 'other': 1}",
+            "constraints": [
+                "1 <= len(items) <= 10^4",
+                "Do not count True/False inside 'int' count."
+            ],
+            "starterCode": "def inspect_values(items: list) -> dict:\n    counts = {'int': 0, 'float': 0, 'str': 0, 'bool': 0, 'other': 0}\n    # Write your logic below\n    \n    return counts",
+            "referenceSolution": "def inspect_values(items: list) -> dict:\n    counts = {'int': 0, 'float': 0, 'str': 0, 'bool': 0, 'other': 0}\n    for item in items:\n        if isinstance(item, bool):\n            counts['bool'] += 1\n        elif isinstance(item, int):\n            counts['int'] += 1\n        elif isinstance(item, float):\n            counts['float'] += 1\n        elif isinstance(item, str):\n            counts['str'] += 1\n        else:\n            counts['other'] += 1\n    return counts",
+            "expectedComplexity": "Time: O(n) | Space: O(1)"
+        }
+    },
+    {
+        "day": 2,
+        "phase": "Phase 1: Fundamentals",
+        "topicTitle": "Conditionals, Short-Circuit Evaluation & Match-Case",
+        "summary": "Master chained comparisons, truthiness short-circuiting with and/or, ternary expressions, and structural pattern matching.",
+        "youtubeVideoId": "DZwmZ8Usvnk",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "16m",
+        "keyTakeaways": [
+            "Chained comparisons like 18 <= age < 65 are idiomatic and evaluate the middle expression once.",
+            "'and' returns the first falsy operand (or the last operand); 'or' returns the first truthy operand.",
+            "Use 'is None' rather than '== None' for identity checks."
+        ],
+        "mcqs": [
+            {
+                "id": "d2-q1",
+                "dayNumber": 2,
+                "topicTag": "Short-Circuiting",
+                "question": "What does the expression `'' or 'Fallback' or 'Backup'` return?",
+                "options": [
+                    "True",
+                    "''",
+                    "'Fallback'",
+                    "'Backup'"
+                ],
+                "correctIndex": 2,
+                "explanation": "The 'or' operator short-circuits and returns the first truthy value encountered, which is 'Fallback'."
+            },
+            {
+                "id": "d2-q2",
+                "dayNumber": 2,
+                "topicTag": "Comparisons",
+                "question": "What is the result of `1 < 3 > 2 == 2` in Python?",
+                "options": [
+                    "True",
+                    "False",
+                    "SyntaxError",
+                    "TypeError"
+                ],
+                "correctIndex": 0,
+                "explanation": "Python evaluates chained comparisons pairwise: (1 < 3) and (3 > 2) and (2 == 2), all of which are True."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d2-code",
+            "title": "Tiered Electricity & Surge Billing Engine",
+            "difficulty": "Easy",
+            "problemStatement": "Write a function `calculate_bill(units: int, is_peak_hour: bool) -> float` where the first 100 units cost ₹5/unit, next 200 units (101–300) cost ₹8/unit, and units above 300 cost ₹12/unit. If `is_peak_hour` is True and total units exceed 250, add a 10% surcharge on the total bill.",
+            "exampleInput": "units = 320, is_peak_hour = True",
+            "exampleOutput": "2574.0",
+            "constraints": [
+                "0 <= units <= 10^5",
+                "Round final result to 2 decimal places."
+            ],
+            "starterCode": "def calculate_bill(units: int, is_peak_hour: bool) -> float:\n    # Implement slab logic\n    pass",
+            "referenceSolution": "def calculate_bill(units: int, is_peak_hour: bool) -> float:\n    if units <= 100:\n        bill = units * 5\n    elif units <= 300:\n        bill = (100 * 5) + (units - 100) * 8\n    else:\n        bill = (100 * 5) + (200 * 8) + (units - 300) * 12\n    if is_peak_hour and units > 250:\n        bill *= 1.10\n    return round(float(bill), 2)",
+            "expectedComplexity": "Time: O(1) | Space: O(1)"
+        }
+    },
+    {
+        "day": 3,
+        "phase": "Phase 1: Fundamentals",
+        "topicTitle": "For/While Loops, Enumerate, Zip & Loop-Else",
+        "summary": "Write clean, bug-free loops without manual index counters using enumerate(), zip(), break, continue, and for-else.",
+        "youtubeVideoId": "6iF8Xb7Z3wQ",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "13m",
+        "keyTakeaways": [
+            "The 'else' block on a for/while loop executes ONLY if the loop completes without hitting 'break'.",
+            "Use enumerate(iterable, start=1) instead of range(len(iterable)).",
+            "zip(a, b) stops at the shortest iterable unless strict=True (Python 3.10+) is passed."
+        ],
+        "mcqs": [
+            {
+                "id": "d3-q1",
+                "dayNumber": 3,
+                "topicTag": "Loop-Else",
+                "question": "What does this loop print?",
+                "codeSnippet": "for n in [2, 4, 6]:\n    if n % 2 != 0:\n        break\nelse:\n    print('All Even')",
+                "options": [
+                    "Nothing",
+                    "All Even",
+                    "SyntaxError",
+                    "2 4 6"
+                ],
+                "correctIndex": 1,
+                "explanation": "Since 'break' is never triggered, the loop finishes normally and executes the 'else' clause."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d3-code",
+            "title": "First Non-Repeating Character Index",
+            "difficulty": "Easy",
+            "problemStatement": "Given a lowercase string `s`, return the 0-based index of the first character that appears exactly once. If every character repeats, return `-1`.",
+            "exampleInput": "s = 'swiss'",
+            "exampleOutput": "1",
+            "constraints": [
+                "1 <= len(s) <= 10^5",
+                "s consists of lowercase English letters."
+            ],
+            "starterCode": "def first_unique_char(s: str) -> int:\n    # Your code here\n    pass",
+            "referenceSolution": "def first_unique_char(s: str) -> int:\n    freq = {}\n    for ch in s:\n        freq[ch] = freq.get(ch, 0) + 1\n    for idx, ch in enumerate(s):\n        if freq[ch] == 1:\n            return idx\n    return -1",
+            "expectedComplexity": "Time: O(n) | Space: O(1) (max 26 chars)"
+        }
+    },
+    {
+        "day": 4,
+        "phase": "Phase 1: Fundamentals",
+        "topicTitle": "Functions, Mutable Default Traps, *args & **kwargs",
+        "summary": "Eliminate the #1 Python function bug (mutable default arguments), master LEGB scope rules, and build flexible APIs with *args/**kwargs.",
+        "youtubeVideoId": "9Os0o3wzS_I",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "22m",
+        "keyTakeaways": [
+            "Default arguments are evaluated ONCE at function definition time—never use [] or {} as defaults.",
+            "Python resolves variable names in LEGB order: Local -> Enclosing -> Global -> Built-in.",
+            "*args collects positional arguments into a tuple; **kwargs collects keyword arguments into a dict."
+        ],
+        "mcqs": [
+            {
+                "id": "d4-q1",
+                "dayNumber": 4,
+                "topicTag": "Default Arguments",
+                "question": "What does the second call print?",
+                "codeSnippet": "def add_item(val, bucket=[]):\n    bucket.append(val)\n    return bucket\n\nadd_item(1)\nprint(add_item(2))",
+                "options": [
+                    "[2]",
+                    "[1, 2]",
+                    "[1]",
+                    "TypeError"
+                ],
+                "correctIndex": 1,
+                "explanation": "The default list 'bucket' is created once when 'def add_item' runs and persists across subsequent calls."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d4-code",
+            "title": "Configurable HTML Tag Builder",
+            "difficulty": "Medium",
+            "problemStatement": "Write a function `build_tag(name: str, *classes: str, **attrs) -> str` that generates an HTML-style tag string. If `classes` are provided, join them with spaces inside `class=\"...\"`. Append any `**attrs` as `key=\"value\"` pairs sorted alphabetically by key.",
+            "exampleInput": "build_tag('button', 'btn', 'primary', id='submit', disabled='true')",
+            "exampleOutput": "<button class=\"btn primary\" disabled=\"true\" id=\"submit\"></button>",
+            "constraints": [
+                "Always return '<name ...></name>' format.",
+                "If no classes are passed, omit the class attribute."
+            ],
+            "starterCode": "def build_tag(name: str, *classes: str, **attrs) -> str:\n    # Construct tag string\n    pass",
+            "referenceSolution": "def build_tag(name: str, *classes: str, **attrs) -> str:\n    parts = [name]\n    if classes:\n        parts.append(f'class=\"{\" \".join(classes)}\"')\n    for k in sorted(attrs.keys()):\n        parts.append(f'{k}=\"{attrs[k]}\"')\n    return f'<{\" \".join(parts)}></{name}>'",
+            "expectedComplexity": "Time: O(k log k) | Space: O(k)"
+        }
+    },
+    {
+        "day": 5,
+        "phase": "Phase 1: Fundamentals",
+        "topicTitle": "Strings, Slicing, Immutability & f-String Formatting",
+        "summary": "Master zero-copy string slicing, immutability, common string manipulation methods, and modern f-string alignment/precision specifiers.",
+        "youtubeVideoId": "k9TUPpGqYTo",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "21m",
+        "keyTakeaways": [
+            "Strings are immutable sequences; methods like .replace() or .strip() always return a new string.",
+            "Negative step slicing s[::-1] reverses a sequence in O(n) time.",
+            "Use f'{val:.2f}' for float precision and f'{val:,}' for thousands separators."
+        ],
+        "mcqs": [
+            {
+                "id": "d5-q1",
+                "dayNumber": 5,
+                "topicTag": "String Slicing",
+                "question": "What does `'Python'[1:5:2]` evaluate to?",
+                "options": [
+                    "'yh'",
+                    "'yhn'",
+                    "'pto'",
+                    "'yho'"
+                ],
+                "correctIndex": 0,
+                "explanation": "Index 1 is 'y', step 2 lands on index 3 which is 'h', and index 5 is excluded."
+            },
+            {
+                "id": "d5-q2",
+                "dayNumber": 5,
+                "topicTag": "Immutability",
+                "question": "What happens when you execute `s = 'hello'; s[0] = 'H'`?",
+                "options": [
+                    "s becomes 'Hello'",
+                    "Raises TypeError",
+                    "Raises ValueError",
+                    "Raises IndexError"
+                ],
+                "correctIndex": 1,
+                "explanation": "Python str objects do not support item assignment and raise TypeError."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d5-code",
+            "title": "URL Slug & Title Normalizer",
+            "difficulty": "Easy",
+            "problemStatement": "Write a function `slugify(title: str) -> str` that strips leading/trailing whitespace, converts text to lowercase, replaces any sequence of spaces or hyphens with a single hyphen '-', and removes all non-alphanumeric characters except hyphens.",
+            "exampleInput": "title = '  Python 3.12: Clean   Code & Tips!  '",
+            "exampleOutput": "'python-312-clean-code-tips'",
+            "constraints": [
+                "1 <= len(title) <= 500"
+            ],
+            "starterCode": "def slugify(title: str) -> str:\n    # Build clean URL slug\n    pass",
+            "referenceSolution": "def slugify(title: str) -> str:\n    cleaned = []\n    for ch in title.strip().lower():\n        if ch.isalnum():\n            cleaned.append(ch)\n        elif ch in (' ', '-'):\n            if cleaned and cleaned[-1] != '-':\n                cleaned.append('-')\n    return ''.join(cleaned).strip('-')",
+            "expectedComplexity": "Time: O(n) | Space: O(n)"
+        }
+    },
+    {
+        "day": 6,
+        "phase": "Phase 1: Fundamentals",
+        "topicTitle": "Lambda Expressions, Closures & LEGB Scope Rules",
+        "summary": "Understand anonymous lambda functions, lexical closures, the nonlocal keyword, and Python's LEGB variable resolution order.",
+        "youtubeVideoId": "QVdf0LgmICw",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "18m",
+        "keyTakeaways": [
+            "LEGB stands for Local -> Enclosing -> Global -> Built-in.",
+            "Use 'nonlocal' to rebind a variable in an enclosing function scope.",
+            "Lambdas are restricted to a single expression and cannot contain statements."
+        ],
+        "mcqs": [
+            {
+                "id": "d6-q1",
+                "dayNumber": 6,
+                "topicTag": "LEGB Scope",
+                "question": "What does this snippet output?",
+                "codeSnippet": "x = 'global'\ndef outer():\n    x = 'enclosing'\n    def inner():\n        print(x)\n    inner()\nouter()",
+                "options": [
+                    "global",
+                    "enclosing",
+                    "UnboundLocalError",
+                    "None"
+                ],
+                "correctIndex": 1,
+                "explanation": "inner() finds 'x' in the Enclosing scope of outer() before checking Global."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d6-code",
+            "title": "Stateful Rate-Limiter Closure",
+            "difficulty": "Medium",
+            "problemStatement": "Write a factory function `make_limiter(max_calls: int)` that returns a function `call()`. Each time `call()` is invoked, it returns True if the total number of calls so far is <= max_calls, otherwise False.",
+            "exampleInput": "fn = make_limiter(2); [fn(), fn(), fn()]",
+            "exampleOutput": "[True, True, False]",
+            "constraints": [
+                "0 <= max_calls <= 10^4"
+            ],
+            "starterCode": "def make_limiter(max_calls: int):\n    # Use closure + nonlocal\n    pass",
+            "referenceSolution": "def make_limiter(max_calls: int):\n    count = 0\n    def call() -> bool:\n        nonlocal count\n        if count < max_calls:\n            count += 1\n            return True\n        return False\n    return call",
+            "expectedComplexity": "Time: O(1) per call | Space: O(1)"
+        }
+    },
+    {
+        "day": 7,
+        "phase": "Phase 1: Fundamentals",
+        "topicTitle": "Week 1 Capstone: Exception Handling & Defensive Input Parsing",
+        "summary": "Build resilient CLI logic using try, except, else, finally, and explicit ValueError/TypeError handling.",
+        "youtubeVideoId": "NIWwJbo-9_8",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "15m",
+        "keyTakeaways": [
+            "Catch specific exceptions (ValueError, ZeroDivisionError) rather than bare 'except:'.",
+            "The 'else' block in try/except runs only when no exception was raised.",
+            "The 'finally' block always executes for cleanup regardless of exceptions."
+        ],
+        "mcqs": [
+            {
+                "id": "d7-q1",
+                "dayNumber": 7,
+                "topicTag": "Exceptions",
+                "question": "When does the `else` block in a `try...except...else...finally` statement run?",
+                "options": [
+                    "Always, just like finally",
+                    "Only if an exception occurs",
+                    "Only if NO exception occurs in the try block",
+                    "Only if return is called"
+                ],
+                "correctIndex": 2,
+                "explanation": "'else' executes exclusively when the try block completes without raising an exception."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d7-code",
+            "title": "Safe Expression & Division Evaluator",
+            "difficulty": "Medium",
+            "problemStatement": "Write `safe_divide_all(pairs: list[tuple]) -> list` that divides `a / b` for each `(a, b)` tuple. If `b == 0`, append `'DIV_ZERO'`. If either element cannot be converted to float, append `'INVALID_TYPE'`. Otherwise append `round(a / b, 2)`.",
+            "exampleInput": "[(10, 2), (5, 0), ('8', '4'), ('abc', 2)]",
+            "exampleOutput": "[5.0, 'DIV_ZERO', 2.0, 'INVALID_TYPE']",
+            "constraints": [
+                "1 <= len(pairs) <= 10^4"
+            ],
+            "starterCode": "def safe_divide_all(pairs: list) -> list:\n    # Handle ZeroDivisionError and ValueError/TypeError\n    pass",
+            "referenceSolution": "def safe_divide_all(pairs: list) -> list:\n    res = []\n    for a, b in pairs:\n        try:\n            num_a = float(a)\n            num_b = float(b)\n            val = round(num_a / num_b, 2)\n        except ZeroDivisionError:\n            res.append('DIV_ZERO')\n        except (ValueError, TypeError):\n            res.append('INVALID_TYPE')\n        else:\n            res.append(val)\n    return res",
+            "expectedComplexity": "Time: O(n) | Space: O(n)"
+        }
+    },
+    {
+        "day": 8,
+        "phase": "Phase 2: Data Structures",
+        "topicTitle": "Lists Internals, Dynamic Resizing & Shallow vs. Deep Copy",
+        "summary": "Understand O(1) amortized append vs O(n) insert(0), list references, slicing copies, and copy.deepcopy().",
+        "youtubeVideoId": "W8KRzm-HUcc",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "29m",
+        "keyTakeaways": [
+            "list.append() and list.pop() at the end are O(1); insert(0, x) and pop(0) are O(n).",
+            "list[:] or list.copy() creates a shallow copy—nested mutable objects are still shared.",
+            "Use copy.deepcopy() when duplicating nested lists or dictionaries."
+        ],
+        "mcqs": [
+            {
+                "id": "d8-q1",
+                "dayNumber": 8,
+                "topicTag": "Shallow Copy",
+                "question": "What does `b` equal after running this code?",
+                "codeSnippet": "a = [[1, 2], [3, 4]]\nb = a.copy()\nb[0].append(99)\nprint(a[0])",
+                "options": [
+                    "[1, 2]",
+                    "[1, 2, 99]",
+                    "TypeError",
+                    "[[1, 2, 99]]"
+                ],
+                "correctIndex": 1,
+                "explanation": "a.copy() is shallow, so a[0] and b[0] reference the exact same inner list."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d8-code",
+            "title": "In-Place Zero-Shift Partition",
+            "difficulty": "Easy",
+            "problemStatement": "Write a function `move_zeros_end(nums: list[int]) -> list[int]` that moves all `0`s to the end of the list while preserving the relative order of non-zero elements in O(n) time.",
+            "exampleInput": "[0, 1, 0, 3, 12]",
+            "exampleOutput": "[1, 3, 12, 0, 0]",
+            "constraints": [
+                "1 <= len(nums) <= 10^5",
+                "Modify in-place and return nums."
+            ],
+            "starterCode": "def move_zeros_end(nums: list[int]) -> list[int]:\n    # Two-pointer compaction\n    pass",
+            "referenceSolution": "def move_zeros_end(nums: list[int]) -> list[int]:\n    write = 0\n    for read in range(len(nums)):\n        if nums[read] != 0:\n            nums[write], nums[read] = nums[read], nums[write]\n            write += 1\n    return nums",
+            "expectedComplexity": "Time: O(n) | Space: O(1)"
+        }
+    },
+    {
+        "day": 9,
+        "phase": "Phase 2: Data Structures",
+        "topicTitle": "Tuples, Starred Unpacking & NamedTuples",
+        "summary": "Leverage immutable tuples as dictionary keys, master extended iterable unpacking (*rest), and define lightweight NamedTuples.",
+        "youtubeVideoId": "NI26dqhs2Rk",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "14m",
+        "keyTakeaways": [
+            "A single-element tuple requires a trailing comma: (42,), otherwise (42) is just an int.",
+            "Tuples containing only immutable elements are hashable and valid dict keys.",
+            "first, *middle, last = items cleanly unpacks arbitrary-length sequences."
+        ],
+        "mcqs": [
+            {
+                "id": "d9-q1",
+                "dayNumber": 9,
+                "topicTag": "Tuples",
+                "question": "What is `type((5))` in Python?",
+                "options": [
+                    "<class 'tuple'>",
+                    "<class 'int'>",
+                    "<class 'list'>",
+                    "SyntaxError"
+                ],
+                "correctIndex": 1,
+                "explanation": "Without a trailing comma (5,), parentheses act only as arithmetic grouping."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d9-code",
+            "title": "Trimmed Mean Unpacker",
+            "difficulty": "Easy",
+            "problemStatement": "Write `trimmed_average(scores: list[float]) -> float` that sorts `scores`, uses starred unpacking (`lowest, *core, highest = ...`) to drop the single lowest and single highest score, and returns the mean of `core` rounded to 2 decimals.",
+            "exampleInput": "[95, 70, 88, 92, 85]",
+            "exampleOutput": "88.33",
+            "constraints": [
+                "len(scores) >= 3"
+            ],
+            "starterCode": "def trimmed_average(scores: list[float]) -> float:\n    # Sort and unpack\n    pass",
+            "referenceSolution": "def trimmed_average(scores: list[float]) -> float:\n    lowest, *core, highest = sorted(scores)\n    return round(sum(core) / len(core), 2)",
+            "expectedComplexity": "Time: O(n log n) | Space: O(n)"
+        }
+    },
+    {
+        "day": 10,
+        "phase": "Phase 2: Data Structures",
+        "topicTitle": "Dictionaries, Hash Tables & Safe Lookup Patterns",
+        "summary": "Achieve O(1) average lookup speed using hash maps, dict.get(), setdefault(), and dictionary merging (|).",
+        "youtubeVideoId": "daefaLgNkw0",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "20m",
+        "keyTakeaways": [
+            "Dictionaries preserve insertion order since Python 3.7+.",
+            "Use d.get(key, default) to avoid KeyError without extra 'in' checks.",
+            "d1 | d2 merges two dictionaries into a new dict (Python 3.9+)."
+        ],
+        "mcqs": [
+            {
+                "id": "d10-q1",
+                "dayNumber": 10,
+                "topicTag": "Dictionaries",
+                "question": "Which object CANNOT be used as a Python dictionary key?",
+                "options": [
+                    "(1, 'a')",
+                    "frozenset([1, 2])",
+                    "[1, 2]",
+                    "True"
+                ],
+                "correctIndex": 2,
+                "explanation": "Lists are mutable and unhashable, so using a list as a dict key raises TypeError."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d10-code",
+            "title": "Group Anagrams by Signature",
+            "difficulty": "Medium",
+            "problemStatement": "Write `group_anagrams(words: list[str]) -> list[list[str]]` that groups words that are anagrams of each other. Preserve insertion order of groups.",
+            "exampleInput": "['eat', 'tea', 'tan', 'ate', 'nat', 'bat']",
+            "exampleOutput": "[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]",
+            "constraints": [
+                "1 <= len(words) <= 10^4"
+            ],
+            "starterCode": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    # Use sorted tuple key in dict\n    pass",
+            "referenceSolution": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for w in words:\n        sig = tuple(sorted(w))\n        groups.setdefault(sig, []).append(w)\n    return list(groups.values())",
+            "expectedComplexity": "Time: O(n * k log k) | Space: O(n * k)"
+        }
+    },
+    {
+        "day": 11,
+        "phase": "Phase 2: Data Structures",
+        "topicTitle": "Sets, O(1) Membership & Set Algebra Operations",
+        "summary": "Eliminate O(n^2) nested loops with O(1) set lookups, union (|), intersection (&), difference (-), and symmetric difference (^).",
+        "youtubeVideoId": "r3R3h5ly_8g",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "19m",
+        "keyTakeaways": [
+            "Create an empty set with set(), NEVER {} (which creates an empty dict).",
+            "a ^ b returns elements present in either 'a' or 'b', but NOT both.",
+            "Membership testing 'x in my_set' runs in O(1) average time."
+        ],
+        "mcqs": [
+            {
+                "id": "d11-q1",
+                "dayNumber": 11,
+                "topicTag": "Set Algebra",
+                "question": "What does `{1, 2, 3} ^ {2, 3, 4}` evaluate to?",
+                "options": [
+                    "{2, 3}",
+                    "{1, 4}",
+                    "{1, 2, 3, 4}",
+                    "{1}"
+                ],
+                "correctIndex": 1,
+                "explanation": "The ^ operator computes symmetric difference: elements unique to each set."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d11-code",
+            "title": "Longest Consecutive Sequence",
+            "difficulty": "Medium",
+            "problemStatement": "Given an unsorted list of integers `nums`, return the length of the longest consecutive elements sequence in O(n) time.",
+            "exampleInput": "[100, 4, 200, 1, 3, 2]",
+            "exampleOutput": "4",
+            "constraints": [
+                "0 <= len(nums) <= 10^5",
+                "Must run in O(n) time."
+            ],
+            "starterCode": "def longest_consecutive(nums: list[int]) -> int:\n    # Convert to set and only start counting at sequence starts\n    pass",
+            "referenceSolution": "def longest_consecutive(nums: list[int]) -> int:\n    num_set = set(nums)\n    best = 0\n    for n in num_set:\n        if (n - 1) not in num_set:\n            curr = n\n            streak = 1\n            while (curr + 1) in num_set:\n                curr += 1\n                streak += 1\n            best = max(best, streak)\n    return best",
+            "expectedComplexity": "Time: O(n) | Space: O(n)"
+        }
+    },
+    {
+        "day": 12,
+        "phase": "Phase 2: Data Structures",
+        "topicTitle": "List, Dict & Set Comprehensions + Generator Expressions",
+        "summary": "Write expressive, C-speed data transformations using comprehensions and memory-saving generator expressions.",
+        "youtubeVideoId": "3dt4OGnU5sM",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "22m",
+        "keyTakeaways": [
+            "Filter condition goes at the end: [x for x in items if x > 0].",
+            "Conditional value expression goes before 'for': [x if x > 0 else 0 for x in items].",
+            "Parentheses (x*x for x in range(10**6)) create a lazy generator using O(1) memory."
+        ],
+        "mcqs": [
+            {
+                "id": "d12-q1",
+                "dayNumber": 12,
+                "topicTag": "Comprehensions",
+                "question": "What does `{k: v for k, v in [('a', 1), ('b', 2)] if v > 1}` produce?",
+                "options": [
+                    "{'a': 1}",
+                    "{'b': 2}",
+                    "[('b', 2)]",
+                    "SyntaxError"
+                ],
+                "correctIndex": 1,
+                "explanation": "This dictionary comprehension filters pairs where v > 1, keeping only {'b': 2}."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d12-code",
+            "title": "Matrix Transpose & Threshold Filter",
+            "difficulty": "Medium",
+            "problemStatement": "Write `transpose_and_filter(matrix: list[list[int]], min_val: int) -> list[list[int]]` that transposes a rectangular matrix using a nested list comprehension, replacing any value `< min_val` with `0`.",
+            "exampleInput": "matrix = [[1, 5], [8, 2], [3, 9]], min_val = 4",
+            "exampleOutput": "[[0, 8, 0], [5, 0, 9]]",
+            "constraints": [
+                "1 <= rows, cols <= 200"
+            ],
+            "starterCode": "def transpose_and_filter(matrix: list[list[int]], min_val: int) -> list[list[int]]:\n    # Nested list comprehension\n    pass",
+            "referenceSolution": "def transpose_and_filter(matrix: list[list[int]], min_val: int) -> list[list[int]]:\n    rows, cols = len(matrix), len(matrix[0])\n    return [\n        [matrix[r][c] if matrix[r][c] >= min_val else 0 for r in range(rows)]\n        for c in range(cols)\n    ]",
+            "expectedComplexity": "Time: O(R * C) | Space: O(R * C)"
+        }
+    },
+    {
+        "day": 13,
+        "phase": "Phase 2: Data Structures",
+        "topicTitle": "Sorting with Custom Keys, any(), all(), map() & filter()",
+        "summary": "Master Timsort stability, multi-key tuple sorting, and short-circuiting predicates any() and all().",
+        "youtubeVideoId": "D3JvDWO-BY4",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "19m",
+        "keyTakeaways": [
+            "sorted(iterable) returns a new list; list.sort() mutates in-place and returns None.",
+            "Use key=lambda x: (-x['score'], x['name']) to sort descending by score, then ascending by name.",
+            "any() and all() short-circuit on the first decisive element."
+        ],
+        "mcqs": [
+            {
+                "id": "d13-q1",
+                "dayNumber": 13,
+                "topicTag": "Sorting",
+                "question": "What does `x = [3, 1, 2]; y = x.sort(); print(y)` output?",
+                "options": [
+                    "[1, 2, 3]",
+                    "[3, 1, 2]",
+                    "None",
+                    "True"
+                ],
+                "correctIndex": 2,
+                "explanation": "list.sort() sorts the list in-place and explicitly returns None."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d13-code",
+            "title": "Multi-Criteria Leaderboard Sorter",
+            "difficulty": "Easy",
+            "problemStatement": "Write `rank_candidates(records: list[dict]) -> list[str]` where each dict has `'name'`, `'score'`, and `'penalty'`. Return candidate names sorted by highest `score` first, lowest `penalty` second, and alphabetical `name` third.",
+            "exampleInput": "[{'name': 'Sam', 'score': 90, 'penalty': 10}, {'name': 'Avi', 'score': 90, 'penalty': 5}, {'name': 'Raj', 'score': 95, 'penalty': 20}]",
+            "exampleOutput": "['Raj', 'Avi', 'Sam']",
+            "constraints": [
+                "1 <= len(records) <= 10^4"
+            ],
+            "starterCode": "def rank_candidates(records: list[dict]) -> list[str]:\n    # Sort using tuple key\n    pass",
+            "referenceSolution": "def rank_candidates(records: list[dict]) -> list[str]:\n    ordered = sorted(records, key=lambda r: (-r['score'], r['penalty'], r['name']))\n    return [r['name'] for r in ordered]",
+            "expectedComplexity": "Time: O(n log n) | Space: O(n)"
+        }
+    },
+    {
+        "day": 14,
+        "phase": "Phase 2: Data Structures",
+        "topicTitle": "Week 2 Capstone: collections (Counter, defaultdict, deque)",
+        "summary": "Build high-performance frequency counters, grouped indexes, and O(1) double-ended queues using Python's collections module.",
+        "youtubeVideoId": "U2223828290",
+        "youtubeChannel": "Tech With Tim",
+        "durationLabel": "17m",
+        "keyTakeaways": [
+            "Counter(iterable).most_common(k) returns the top k elements and their counts.",
+            "deque provides O(1) appendleft() and popleft(), unlike list.pop(0) which is O(n).",
+            "defaultdict(list) eliminates boilerplate key-initialization checks."
+        ],
+        "mcqs": [
+            {
+                "id": "d14-q1",
+                "dayNumber": 14,
+                "topicTag": "collections",
+                "question": "Which operation is O(1) on `collections.deque` but O(n) on a Python `list`?",
+                "options": [
+                    "append(x)",
+                    "pop()",
+                    "popleft()",
+                    "len(d)"
+                ],
+                "correctIndex": 2,
+                "explanation": "deque is implemented as a doubly-linked block list, making popleft() and appendleft() O(1)."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d14-code",
+            "title": "Sliding Window Maximum via Deque",
+            "difficulty": "Hard",
+            "problemStatement": "Given a list `nums` and window size `k`, return a list of the maximum value in each contiguous sliding window of size `k` in O(n) time using `collections.deque`.",
+            "exampleInput": "nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3",
+            "exampleOutput": "[3, 3, 5, 5, 6, 7]",
+            "constraints": [
+                "1 <= k <= len(nums) <= 10^5"
+            ],
+            "starterCode": "from collections import deque\n\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    # Monotonic decreasing deque storing indices\n    pass",
+            "referenceSolution": "from collections import deque\n\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    dq = deque()\n    result = []\n    for i, val in enumerate(nums):\n        while dq and dq[0] <= i - k:\n            dq.popleft()\n        while dq and nums[dq[-1]] <= val:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            result.append(nums[dq[0]])\n    return result",
+            "expectedComplexity": "Time: O(n) | Space: O(k)"
+        }
+    },
+    {
+        "day": 15,
+        "phase": "Phase 3: OOP & Modular",
+        "topicTitle": "Classes, Instances, __init__ & Class vs. Instance Attributes",
+        "summary": "Design clean object models, understand 'self', and distinguish shared class attributes from per-instance state.",
+        "youtubeVideoId": "ZDa-Z5JzLYM",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "15m",
+        "keyTakeaways": [
+            "Class attributes are shared across all instances unless shadowed on 'self'.",
+            "Always initialize mutable per-instance containers inside __init__, never at class level.",
+            "'self' is the explicit reference to the calling instance passed as the first argument."
+        ],
+        "mcqs": [
+            {
+                "id": "d15-q1",
+                "dayNumber": 15,
+                "topicTag": "OOP Basics",
+                "question": "What happens if you define `items = []` as a class attribute and call `self.items.append(1)` on one instance?",
+                "options": [
+                    "Only that instance sees 1",
+                    "All instances sharing the class attribute see 1",
+                    "Raises AttributeError",
+                    "Raises TypeError"
+                ],
+                "correctIndex": 1,
+                "explanation": "Mutating a mutable class attribute modifies the single shared list across all instances."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d15-code",
+            "title": "Expense Ledger Wallet Class",
+            "difficulty": "Easy",
+            "problemStatement": "Implement a `Wallet` class initialized with `owner: str` and `daily_limit: float`. Add methods `spend(amount: float) -> bool` (deducts/records spend and returns True if total_spent + amount <= daily_limit, else False) and `remaining() -> float`.",
+            "exampleInput": "w = Wallet('Rupam', 500); [w.spend(145), w.spend(400), w.remaining()]",
+            "exampleOutput": "[True, False, 355.0]",
+            "constraints": [
+                "daily_limit >= 0"
+            ],
+            "starterCode": "class Wallet:\n    def __init__(self, owner: str, daily_limit: float):\n        pass\n\n    def spend(self, amount: float) -> bool:\n        pass\n\n    def remaining(self) -> float:\n        pass",
+            "referenceSolution": "class Wallet:\n    def __init__(self, owner: str, daily_limit: float):\n        self.owner = owner\n        self.daily_limit = float(daily_limit)\n        self.spent = 0.0\n\n    def spend(self, amount: float) -> bool:\n        if self.spent + amount <= self.daily_limit:\n            self.spent += amount\n            return True\n        return False\n\n    def remaining(self) -> float:\n        return round(self.daily_limit - self.spent, 2)",
+            "expectedComplexity": "Time: O(1) per operation | Space: O(1)"
+        }
+    },
+    {
+        "day": 16,
+        "phase": "Phase 3: OOP & Modular",
+        "topicTitle": "Encapsulation, @property Decorators & Computed Attributes",
+        "summary": "Expose clean attribute-style APIs backed by validation logic using @property and @attr.setter without breaking callers.",
+        "youtubeVideoId": "jCzT9XFZ5bw",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "10m",
+        "keyTakeaways": [
+            "@property lets a method be accessed like a read-only attribute (obj.bmi instead of obj.bmi()).",
+            "Define @name.setter to validate values upon assignment.",
+            "Single leading underscore (_balance) signals internal/protected convention; double underscore triggers name mangling."
+        ],
+        "mcqs": [
+            {
+                "id": "d16-q1",
+                "dayNumber": 16,
+                "topicTag": "@property",
+                "question": "What happens if you assign `obj.score = 10` on a property that has `@property` defined but NO `@score.setter`?",
+                "options": [
+                    "Updates _score",
+                    "Raises AttributeError",
+                    "Silently ignored",
+                    "Raises ValueError"
+                ],
+                "correctIndex": 1,
+                "explanation": "A property without a setter is read-only and raises AttributeError on assignment."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d16-code",
+            "title": "Validated Temperature Sensor Model",
+            "difficulty": "Easy",
+            "problemStatement": "Create a `Temperature` class initialized with `celsius: float`. Implement a `@property` and `@celsius.setter` that raises `ValueError` if set below `-273.15` (absolute zero). Also add a read-only `@property` `fahrenheit` returning `round(celsius * 9/5 + 32, 2)`.",
+            "exampleInput": "t = Temperature(25); t.fahrenheit",
+            "exampleOutput": "77.0",
+            "constraints": [
+                "Minimum valid celsius is -273.15."
+            ],
+            "starterCode": "class Temperature:\n    def __init__(self, celsius: float):\n        self.celsius = celsius\n\n    # Add celsius property/setter and fahrenheit property",
+            "referenceSolution": "class Temperature:\n    def __init__(self, celsius: float):\n        self.celsius = celsius\n\n    @property\n    def celsius(self) -> float:\n        return self._celsius\n\n    @celsius.setter\n    def celsius(self, value: float):\n        if value < -273.15:\n            raise ValueError('Below absolute zero')\n        self._celsius = float(value)\n\n    @property\n    def fahrenheit(self) -> float:\n        return round(self._celsius * 9 / 5 + 32, 2)",
+            "expectedComplexity": "Time: O(1) | Space: O(1)"
+        }
+    },
+    {
+        "day": 17,
+        "phase": "Phase 3: OOP & Modular",
+        "topicTitle": "Inheritance, super() & Method Resolution Order (MRO)",
+        "summary": "Build extensible class hierarchies, delegate initialization cleanly with super(), and inspect MRO using Class.__mro__.",
+        "youtubeVideoId": "RSl87lqOXDE",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "20m",
+        "keyTakeaways": [
+            "super() follows the C3 Linearization Method Resolution Order (MRO), essential in multiple inheritance.",
+            "Use issubclass(Sub, Base) and isinstance(obj, Base) to verify hierarchy relationships.",
+            "Prefer composition ('has-a') over deep inheritance ('is-a') when sharing utility behavior."
+        ],
+        "mcqs": [
+            {
+                "id": "d17-q1",
+                "dayNumber": 17,
+                "topicTag": "Inheritance & MRO",
+                "question": "Which attribute or method shows the exact lookup chain Python uses for attribute resolution on class `C`?",
+                "options": [
+                    "C.__parents__",
+                    "C.mro()",
+                    "C.__hierarchy__",
+                    "dir(C)"
+                ],
+                "correctIndex": 1,
+                "explanation": "C.mro() (or C.__mro__) returns the exact C3 linearized Method Resolution Order."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d17-code",
+            "title": "Polymorphic Notification Dispatcher",
+            "difficulty": "Medium",
+            "problemStatement": "Implement a base class `Notifier(recipient: str)` with `send(msg: str) -> str` raising `NotImplementedError`. Subclass `EmailNotifier` returning `'EMAIL to <recipient>: <msg>'` and `SMSNotifier` returning `'SMS to <recipient>: <msg>'`. Write `broadcast(notifiers: list, msg: str) -> list[str]`.",
+            "exampleInput": "broadcast([EmailNotifier('a@b.com'), SMSNotifier('999')], 'Alert')",
+            "exampleOutput": "['EMAIL to a@b.com: Alert', 'SMS to 999: Alert']",
+            "constraints": [
+                "Use super().__init__(recipient) in subclasses."
+            ],
+            "starterCode": "class Notifier:\n    def __init__(self, recipient: str):\n        self.recipient = recipient\n    def send(self, msg: str) -> str:\n        raise NotImplementedError\n\n# Implement EmailNotifier, SMSNotifier, and broadcast",
+            "referenceSolution": "class Notifier:\n    def __init__(self, recipient: str):\n        self.recipient = recipient\n    def send(self, msg: str) -> str:\n        raise NotImplementedError\n\nclass EmailNotifier(Notifier):\n    def send(self, msg: str) -> str:\n        return f'EMAIL to {self.recipient}: {msg}'\n\nclass SMSNotifier(Notifier):\n    def send(self, msg: str) -> str:\n        return f'SMS to {self.recipient}: {msg}'\n\ndef broadcast(notifiers: list, msg: str) -> list[str]:\n    return [n.send(msg) for n in notifiers]",
+            "expectedComplexity": "Time: O(n) | Space: O(n)"
+        }
+    },
+    {
+        "day": 18,
+        "phase": "Phase 3: OOP & Modular",
+        "topicTitle": "Magic / Dunder Methods (__repr__, __str__, __eq__, __len__)",
+        "summary": "Make custom classes behave like native Python objects with operator overloading and clear developer representations.",
+        "youtubeVideoId": "3ohzBxoFHAY",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "14m",
+        "keyTakeaways": [
+            "__repr__ is for unambiguous developer debugging; __str__ is for readable user display.",
+            "If __str__ is missing, Python falls back to __repr__.",
+            "Implementing __eq__ sets __hash__ to None unless __hash__ is also explicitly defined."
+        ],
+        "mcqs": [
+            {
+                "id": "d18-q1",
+                "dayNumber": 18,
+                "topicTag": "Dunder Methods",
+                "question": "Which dunder method is invoked when you call `len(obj)` on a custom object?",
+                "options": [
+                    "__size__",
+                    "__count__",
+                    "__len__",
+                    "__length__"
+                ],
+                "correctIndex": 2,
+                "explanation": "The built-in len() function delegates directly to obj.__len__()."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d18-code",
+            "title": "2D Vector with Operator Overloading",
+            "difficulty": "Medium",
+            "problemStatement": "Implement a `Vector2D(x: float, y: float)` class supporting `__add__` (vector addition returning a new `Vector2D`), `__eq__` (value equality), `__abs__` (Euclidean magnitude rounded to 2 decimals), and `__repr__` returning `'Vector2D(x, y)'`.",
+            "exampleInput": "v1 = Vector2D(3, 4); v2 = Vector2D(1, 2); (v1 + v2, abs(v1))",
+            "exampleOutput": "(Vector2D(4, 6), 5.0)",
+            "constraints": [
+                "Return NotImplemented in __eq__ if compared with non-Vector2D."
+            ],
+            "starterCode": "class Vector2D:\n    def __init__(self, x: float, y: float):\n        self.x = x\n        self.y = y\n    # Implement __add__, __eq__, __abs__, __repr__",
+            "referenceSolution": "class Vector2D:\n    def __init__(self, x: float, y: float):\n        self.x = x\n        self.y = y\n    def __add__(self, other):\n        if not isinstance(other, Vector2D):\n            return NotImplemented\n        return Vector2D(self.x + other.x, self.y + other.y)\n    def __eq__(self, other):\n        if not isinstance(other, Vector2D):\n            return NotImplemented\n        return self.x == other.x and self.y == other.y\n    def __abs__(self) -> float:\n        return round((self.x ** 2 + self.y ** 2) ** 0.5, 2)\n    def __repr__(self) -> str:\n        return f'Vector2D({self.x}, {self.y})'",
+            "expectedComplexity": "Time: O(1) | Space: O(1)"
+        }
+    },
+    {
+        "day": 19,
+        "phase": "Phase 3: OOP & Modular",
+        "topicTitle": "@classmethod, @staticmethod & Modern @dataclass Models",
+        "summary": "Build alternative constructors with @classmethod and eliminate boilerplate using Python's @dataclass decorator.",
+        "youtubeVideoId": "rq8cL2XMM5M",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "16m",
+        "keyTakeaways": [
+            "@classmethod receives 'cls' as its first parameter and is ideal for factory constructors (e.g., User.from_json()).",
+            "@staticmethod receives neither 'self' nor 'cls' and groups pure helper functions inside a class namespace.",
+            "@dataclass(frozen=True) generates __init__, __repr__, __eq__, and immutability automatically."
+        ],
+        "mcqs": [
+            {
+                "id": "d19-q1",
+                "dayNumber": 19,
+                "topicTag": "Classmethods",
+                "question": "What is the conventional first parameter name of a `@classmethod`?",
+                "options": [
+                    "self",
+                    "cls",
+                    "this",
+                    "instance"
+                ],
+                "correctIndex": 1,
+                "explanation": "A @classmethod receives the class object itself as 'cls'."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d19-code",
+            "title": "TaskRecord Dataclass with Pipe Parser",
+            "difficulty": "Easy",
+            "problemStatement": "Using `@dataclass`, define `TaskRecord(title: str, points: int, completed: bool = False)` with a `@classmethod` `from_pipe(line: str)` that parses `'title|points|1_or_0'` into a `TaskRecord` instance.",
+            "exampleInput": "TaskRecord.from_pipe('Pushups|10|1')",
+            "exampleOutput": "TaskRecord(title='Pushups', points=10, completed=True)",
+            "constraints": [
+                "Strip whitespace around title."
+            ],
+            "starterCode": "from dataclasses import dataclass\n\n@dataclass\nclass TaskRecord:\n    title: str\n    points: int\n    completed: bool = False\n\n    @classmethod\n    def from_pipe(cls, line: str) -> 'TaskRecord':\n        pass",
+            "referenceSolution": "from dataclasses import dataclass\n\n@dataclass\nclass TaskRecord:\n    title: str\n    points: int\n    completed: bool = False\n\n    @classmethod\n    def from_pipe(cls, line: str) -> 'TaskRecord':\n        raw_title, raw_pts, raw_flag = line.split('|')\n        return cls(title=raw_title.strip(), points=int(raw_pts), completed=(raw_flag.strip() == '1'))",
+            "expectedComplexity": "Time: O(1) | Space: O(1)"
+        }
+    },
+    {
+        "day": 20,
+        "phase": "Phase 3: OOP & Modular",
+        "topicTitle": "Decorators, Higher-Order Functions & functools.wraps",
+        "summary": "Wrap functions cleanly for logging, timing, caching, and access control while preserving metadata with @wraps.",
+        "youtubeVideoId": "FsAPt_9Bf3U",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "24m",
+        "keyTakeaways": [
+            "@decorator above 'def fn()' is syntactic sugar for 'fn = decorator(fn)'.",
+            "Always apply @functools.wraps(func) on the inner wrapper so __name__ and __doc__ are preserved.",
+            "Use *args, **kwargs inside the wrapper to support functions of any signature."
+        ],
+        "mcqs": [
+            {
+                "id": "d20-q1",
+                "dayNumber": 20,
+                "topicTag": "Decorators",
+                "question": "Why should you use `@functools.wraps(func)` inside a custom decorator?",
+                "options": [
+                    "It makes the function run faster",
+                    "It preserves the original function's __name__ and __doc__",
+                    "It enables async execution",
+                    "It catches exceptions automatically"
+                ],
+                "correctIndex": 1,
+                "explanation": "Without @wraps, the decorated function's __name__ becomes 'wrapper'."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d20-code",
+            "title": "Memoization Cache Decorator",
+            "difficulty": "Medium",
+            "problemStatement": "Implement a decorator `memoize(func)` using `@wraps(func)` that caches return values in a dictionary keyed by positional `args`. When called again with the same `args`, return the cached result without re-executing `func`.",
+            "exampleInput": "@memoize\ndef slow_add(a, b): return a + b",
+            "exampleOutput": "Returns cached sum on repeat calls",
+            "constraints": [
+                "Assume all positional arguments are hashable."
+            ],
+            "starterCode": "from functools import wraps\n\ndef memoize(func):\n    # Implement cache dict and wrapper\n    pass",
+            "referenceSolution": "from functools import wraps\n\ndef memoize(func):\n    cache = {}\n    @wraps(func)\n    def wrapper(*args):\n        if args not in cache:\n            cache[args] = func(*args)\n        return cache[args]\n    return wrapper",
+            "expectedComplexity": "Time: O(1) cache hit | Space: O(u) unique calls"
+        }
+    },
+    {
+        "day": 21,
+        "phase": "Phase 3: OOP & Modular",
+        "topicTitle": "Week 3 Capstone: Modules, Packages, venv & Dependency Management",
+        "summary": "Structure multi-file Python repositories cleanly, understand __name__ == '__main__', and isolate environments with venv.",
+        "youtubeVideoId": "CqvZ3vGoGs0",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "22m",
+        "keyTakeaways": [
+            "Code inside 'if __name__ == \"__main__\":' runs only when executed directly, not when imported.",
+            "Avoid circular imports by keeping shared data models in a leaf module.",
+            "Use 'python -m venv .venv' and 'pip freeze > requirements.txt' for reproducible builds."
+        ],
+        "mcqs": [
+            {
+                "id": "d21-q1",
+                "dayNumber": 21,
+                "topicTag": "Modules",
+                "question": "What is the value of `__name__` inside `math_utils.py` when `main.py` runs `import math_utils`?",
+                "options": [
+                    "'__main__'",
+                    "'math_utils'",
+                    "'main'",
+                    "None"
+                ],
+                "correctIndex": 1,
+                "explanation": "An imported module's __name__ is set to its module name ('math_utils')."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d21-code",
+            "title": "Circular Dependency Detector",
+            "difficulty": "Hard",
+            "problemStatement": "Given a dictionary `deps: dict[str, list[str]]` mapping each module name to its imported modules, write `has_circular_import(deps: dict[str, list[str]]) -> bool` returning True if any dependency cycle exists.",
+            "exampleInput": "{'a': ['b'], 'b': ['c'], 'c': ['a']}",
+            "exampleOutput": "True",
+            "constraints": [
+                "1 <= len(deps) <= 10^3"
+            ],
+            "starterCode": "def has_circular_import(deps: dict[str, list[str]]) -> bool:\n    # 3-state DFS (0=unvisited, 1=visiting, 2=visited)\n    pass",
+            "referenceSolution": "def has_circular_import(deps: dict[str, list[str]]) -> bool:\n    state = {}\n    def dfs(node: str) -> bool:\n        if state.get(node) == 1:\n            return True\n        if state.get(node) == 2:\n            return False\n        state[node] = 1\n        for nxt in deps.get(node, []):\n            if dfs(nxt):\n                return True\n        state[node] = 2\n        return False\n    return any(dfs(m) for m in deps)",
+            "expectedComplexity": "Time: O(V + E) | Space: O(V)"
+        }
+    },
+    {
+        "day": 22,
+        "phase": "Phase 4: Files, APIs & Testing",
+        "topicTitle": "File I/O, Context Managers (with open) & pathlib",
+        "summary": "Read and write files safely without descriptor leaks using 'with open(...)' and cross-platform pathlib.Path.",
+        "youtubeVideoId": "Uh2ebFW8OYM",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "25m",
+        "keyTakeaways": [
+            "Always pass encoding='utf-8' when opening text files for cross-platform consistency.",
+            "Iterate line-by-line ('for line in f:') instead of f.read() to process huge files in O(1) memory.",
+            "pathlib.Path supports '/' operator for clean path joining: Path('data') / 'logs.txt'."
+        ],
+        "mcqs": [
+            {
+                "id": "d22-q1",
+                "dayNumber": 22,
+                "topicTag": "File I/O",
+                "question": "Which file mode truncates an existing file to zero length before writing?",
+                "options": [
+                    "'r'",
+                    "'a'",
+                    "'w'",
+                    "'x'"
+                ],
+                "correctIndex": 2,
+                "explanation": "'w' overwrites/truncates an existing file; 'a' appends; 'x' fails if the file already exists."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d22-code",
+            "title": "Streaming Log Level Aggregator",
+            "difficulty": "Easy",
+            "problemStatement": "Write `summarize_log_lines(lines: list[str]) -> dict[str, int]` that parses log lines formatted as `'2026-12-02 [ERROR] Disk full'` and counts occurrences of `'INFO'`, `'WARN'`, and `'ERROR'`.",
+            "exampleInput": "['2026-12-02 [INFO] Boot', '2026-12-02 [ERROR] Timeout', '2026-12-02 [ERROR] Retry']",
+            "exampleOutput": "{'INFO': 1, 'WARN': 0, 'ERROR': 2}",
+            "constraints": [
+                "Ignore lines without a valid bracketed level."
+            ],
+            "starterCode": "def summarize_log_lines(lines: list[str]) -> dict[str, int]:\n    counts = {'INFO': 0, 'WARN': 0, 'ERROR': 0}\n    # Parse bracketed tags\n    return counts",
+            "referenceSolution": "def summarize_log_lines(lines: list[str]) -> dict[str, int]:\n    counts = {'INFO': 0, 'WARN': 0, 'ERROR': 0}\n    for line in lines:\n        for lvl in counts:\n            if f'[{lvl}]' in line:\n                counts[lvl] += 1\n                break\n    return counts",
+            "expectedComplexity": "Time: O(n) | Space: O(1)"
+        }
+    },
+    {
+        "day": 23,
+        "phase": "Phase 4: Files, APIs & Testing",
+        "topicTitle": "JSON & CSV Serialization Pipelines",
+        "summary": "Serialize and parse nested JSON payloads (loads/dumps) and tabular CSV files (csv.DictReader/DictWriter).",
+        "youtubeVideoId": "9N6a-VLBa2I",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "20m",
+        "keyTakeaways": [
+            "json.loads() / json.dumps() operate on strings; json.load() / json.dump() operate on file objects.",
+            "Python tuples serialize to JSON arrays and deserialize back as Python lists.",
+            "Use csv.DictReader to access CSV columns by header name rather than fragile numeric indexes."
+        ],
+        "mcqs": [
+            {
+                "id": "d23-q1",
+                "dayNumber": 23,
+                "topicTag": "JSON",
+                "question": "Which function converts a Python dictionary directly into a formatted JSON string?",
+                "options": [
+                    "json.load()",
+                    "json.loads()",
+                    "json.dump()",
+                    "json.dumps()"
+                ],
+                "correctIndex": 3,
+                "explanation": "json.dumps() ('dump string') serializes a Python object into a JSON-formatted str."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d23-code",
+            "title": "JSON Expense Rollup Serializer",
+            "difficulty": "Medium",
+            "problemStatement": "Write `rollup_expenses_json(raw_json: str) -> str` that parses a JSON list of expense dicts (`{'category': str, 'amount': float}`), aggregates total spend per category sorted alphabetically, and returns a compact JSON string.",
+            "exampleInput": "'[{\"category\": \"Food\", \"amount\": 135}, {\"category\": \"Grocery\", \"amount\": 10}, {\"category\": \"Food\", \"amount\": 65}]'",
+            "exampleOutput": "'{\"Food\": 200.0, \"Grocery\": 10.0}'",
+            "constraints": [
+                "Round category totals to 2 decimal places."
+            ],
+            "starterCode": "import json\n\ndef rollup_expenses_json(raw_json: str) -> str:\n    # Parse, aggregate, and serialize\n    pass",
+            "referenceSolution": "import json\n\ndef rollup_expenses_json(raw_json: str) -> str:\n    entries = json.loads(raw_json)\n    totals = {}\n    for e in entries:\n        cat = e['category']\n        totals[cat] = round(totals.get(cat, 0.0) + float(e['amount']), 2)\n    ordered = {k: totals[k] for k in sorted(totals.keys())}\n    return json.dumps(ordered)",
+            "expectedComplexity": "Time: O(n + k log k) | Space: O(k)"
+        }
+    },
+    {
+        "day": 24,
+        "phase": "Phase 4: Files, APIs & Testing",
+        "topicTitle": "Regular Expressions (re) for Pattern Extraction & Validation",
+        "summary": "Extract structured tokens, dates, commit hashes, and emails from raw text using compiled regex patterns and capture groups.",
+        "youtubeVideoId": "K8L6KVGG-7o",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "28m",
+        "keyTakeaways": [
+            "Always use raw strings r'\\d+' so Python does not interpret backslashes before regex compilation.",
+            "re.findall() returns all non-overlapping matches; re.finditer() yields match objects lazily.",
+            "Use non-greedy quantifiers (*?, +?) when matching delimited spans."
+        ],
+        "mcqs": [
+            {
+                "id": "d24-q1",
+                "dayNumber": 24,
+                "topicTag": "Regex",
+                "question": "What does `re.findall(r'\\d+', 'Day 1: 145 INR, Day 2: 90 INR')` return?",
+                "options": [
+                    "['1', '145', '2', '90']",
+                    "['145', '90']",
+                    "['1', '2']",
+                    "145"
+                ],
+                "correctIndex": 0,
+                "explanation": "\\d+ matches one or more consecutive digits across the entire string."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d24-code",
+            "title": "GitHub Commit Hash & Repo Extractor",
+            "difficulty": "Medium",
+            "problemStatement": "Write `extract_commit_info(url: str) -> dict | None` using `re.search` to extract `owner`, `repo`, and 7-to-40 char hex `commit` hash from URLs like `'https://github.com/RupamSatyaki/LLM-LEARNING/commit/4ac111e39b88db9d3a00bc5255ad2994d8693fde'`. Return None if invalid.",
+            "exampleInput": "'https://github.com/RupamSatyaki/LLM-LEARNING/commit/4ac111e39b88'",
+            "exampleOutput": "{'owner': 'RupamSatyaki', 'repo': 'LLM-LEARNING', 'commit': '4ac111e39b88'}",
+            "constraints": [
+                "Commit hash must be lowercase hex [0-9a-f]{7,40}."
+            ],
+            "starterCode": "import re\n\ndef extract_commit_info(url: str):\n    # Match GitHub commit URL pattern\n    pass",
+            "referenceSolution": "import re\n\ndef extract_commit_info(url: str):\n    pattern = r'^https://github\\.com/([^/]+)/([^/]+)/commit/([0-9a-f]{7,40})$'\n    m = re.search(pattern, url.strip())\n    if not m:\n        return None\n    return {'owner': m.group(1), 'repo': m.group(2), 'commit': m.group(3)}",
+            "expectedComplexity": "Time: O(n) | Space: O(1)"
+        }
+    },
+    {
+        "day": 25,
+        "phase": "Phase 4: Files, APIs & Testing",
+        "topicTitle": "Iterators, Generators (yield) & itertools Pipelines",
+        "summary": "Build streaming data pipelines with yield, understand the iterator protocol (__iter__/__next__), and combine iterators with itertools.",
+        "youtubeVideoId": "bD05uGo_sVI",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "11m",
+        "keyTakeaways": [
+            "A function containing 'yield' returns a generator object without executing its body until next() is called.",
+            "Generators suspend local execution state between yields and exhaust after raising StopIteration.",
+            "itertools.islice() slices infinite or large generators lazily."
+        ],
+        "mcqs": [
+            {
+                "id": "d25-q1",
+                "dayNumber": 25,
+                "topicTag": "Generators",
+                "question": "What does calling a generator function `gen()` return before `next()` is invoked?",
+                "options": [
+                    "The first yielded value",
+                    "None",
+                    "A generator object",
+                    "A list of all values"
+                ],
+                "correctIndex": 2,
+                "explanation": "Calling a generator function immediately returns a generator iterator without running the body."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d25-code",
+            "title": "Lazy Chunked Batch Generator",
+            "difficulty": "Medium",
+            "problemStatement": "Write a generator function `chunked(iterable, size: int)` that yields consecutive lists of length `size` from `iterable` (with the final chunk containing any remaining elements). Raise `ValueError` if `size <= 0`.",
+            "exampleInput": "list(chunked([1, 2, 3, 4, 5], 2))",
+            "exampleOutput": "[[1, 2], [3, 4], [5]]",
+            "constraints": [
+                "Work with any iterable (including generators), not just lists."
+            ],
+            "starterCode": "def chunked(iterable, size: int):\n    # Yield batches lazily\n    pass",
+            "referenceSolution": "def chunked(iterable, size: int):\n    if size <= 0:\n        raise ValueError('size must be positive')\n    batch = []\n    for item in iterable:\n        batch.append(item)\n        if len(batch) == size:\n            yield batch\n            batch = []\n    if batch:\n        yield batch",
+            "expectedComplexity": "Time: O(n) | Space: O(size)"
+        }
+    },
+    {
+        "day": 26,
+        "phase": "Phase 4: Files, APIs & Testing",
+        "topicTitle": "Consuming REST APIs (requests), Status Codes & Retry Logic",
+        "summary": "Send authenticated HTTP GET/POST requests, handle timeouts, check response.raise_for_status(), and parse JSON responses.",
+        "youtubeVideoId": "tb8gHvYlCFs",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "25m",
+        "keyTakeaways": [
+            "Always pass an explicit timeout=(connect, read) to requests calls so workers never hang indefinitely.",
+            "Call resp.raise_for_status() to convert 4xx/5xx HTTP status codes into HTTPError exceptions.",
+            "Pass query parameters via params={...} so URL encoding is handled safely."
+        ],
+        "mcqs": [
+            {
+                "id": "d26-q1",
+                "dayNumber": 26,
+                "topicTag": "HTTP & APIs",
+                "question": "Which HTTP status code indicates 'Too Many Requests' (rate limiting)?",
+                "options": [
+                    "401",
+                    "404",
+                    "429",
+                    "502"
+                ],
+                "correctIndex": 2,
+                "explanation": "HTTP 429 Too Many Requests signals that the client has exceeded the API rate limit."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d26-code",
+            "title": "Exponential Backoff Retry Runner",
+            "difficulty": "Medium",
+            "problemStatement": "Write `run_with_backoff(fn, max_retries: int)` that calls zero-arg callable `fn()`. If it raises an exception, retry up to `max_retries` times and record the backoff delays `[1, 2, 4, ...]` in a returned tuple `(result, delays_used)`. Re-raise the final exception if all retries fail.",
+            "exampleInput": "Fails twice then returns 'OK' -> ('OK', [1, 2])",
+            "exampleOutput": "('OK', [1, 2])",
+            "constraints": [
+                "Do not call time.sleep(); simply compute and record the delay list."
+            ],
+            "starterCode": "def run_with_backoff(fn, max_retries: int):\n    # Record exponential delays [2**attempt] on failure\n    pass",
+            "referenceSolution": "def run_with_backoff(fn, max_retries: int):\n    delays = []\n    for attempt in range(max_retries + 1):\n        try:\n            return fn(), delays\n        except Exception:\n            if attempt == max_retries:\n                raise\n            delays.append(2 ** attempt)",
+            "expectedComplexity": "Time: O(max_retries) | Space: O(max_retries)"
+        }
+    },
+    {
+        "day": 27,
+        "phase": "Phase 4: Files, APIs & Testing",
+        "topicTitle": "Concurrency: Threading vs. Multiprocessing vs. asyncio",
+        "summary": "Choose the right concurrency model: asyncio/threading for I/O-bound workloads vs. multiprocessing for CPU-bound tasks (GIL).",
+        "youtubeVideoId": "fKl2JW_qrso",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "38m",
+        "keyTakeaways": [
+            "The Global Interpreter Lock (GIL) prevents multiple threads from executing Python bytecode simultaneously on CPU-bound work.",
+            "Use concurrent.futures.ThreadPoolExecutor or asyncio for network/disk I/O-bound concurrency.",
+            "Use ProcessPoolExecutor / multiprocessing for true multi-core CPU parallelism."
+        ],
+        "mcqs": [
+            {
+                "id": "d27-q1",
+                "dayNumber": 27,
+                "topicTag": "Concurrency",
+                "question": "Which concurrency approach bypasses the CPython GIL for heavy CPU-bound matrix math?",
+                "options": [
+                    "threading.Thread",
+                    "asyncio.gather",
+                    "multiprocessing / ProcessPoolExecutor",
+                    "generators"
+                ],
+                "correctIndex": 2,
+                "explanation": "Each worker process in multiprocessing has its own Python interpreter and separate GIL."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d27-code",
+            "title": "Async Concurrent Task Gatherer",
+            "difficulty": "Medium",
+            "problemStatement": "Write an `async def fetch_all_scores(coros: list) -> dict` function using `asyncio.gather` that awaits a list of coroutines returning `(name, score)` tuples and returns a dictionary `{name: score}` filtered to `score >= 80`.",
+            "exampleInput": "Coroutines yielding [('Python', 95), ('Aptitude', 72), ('Fitness', 88)]",
+            "exampleOutput": "{'Python': 95, 'Fitness': 88}",
+            "constraints": [
+                "Use await asyncio.gather(*coros)."
+            ],
+            "starterCode": "import asyncio\n\nasync def fetch_all_scores(coros: list) -> dict:\n    # Await all coroutines concurrently\n    pass",
+            "referenceSolution": "import asyncio\n\nasync def fetch_all_scores(coros: list) -> dict:\n    results = await asyncio.gather(*coros)\n    return {name: score for name, score in results if score >= 80}",
+            "expectedComplexity": "Time: O(max latency) | Space: O(n)"
+        }
+    },
+    {
+        "day": 28,
+        "phase": "Phase 4: Files, APIs & Testing",
+        "topicTitle": "Week 4 Final Capstone: Automated Unit Testing & Habit Scoring Engine",
+        "summary": "Write deterministic unit tests with pytest/assert, test edge cases, and build a complete 100-point daily habit scoring engine.",
+        "youtubeVideoId": "6tNS--WetLI",
+        "youtubeChannel": "Corey Schafer",
+        "durationLabel": "36m",
+        "keyTakeaways": [
+            "Follow the Arrange-Act-Assert (AAA) pattern in every unit test.",
+            "Test boundary conditions: empty inputs, zero targets, over-target caps, and negative values.",
+            "Pure functions without side effects are the easiest and fastest units to test."
+        ],
+        "mcqs": [
+            {
+                "id": "d28-q1",
+                "dayNumber": 28,
+                "topicTag": "Testing",
+                "question": "In `pytest`, which context manager is used to assert that a function raises a specific exception?",
+                "options": [
+                    "pytest.catch(ValueError)",
+                    "with pytest.raises(ValueError):",
+                    "assertRaises(ValueError)",
+                    "try ValueError:"
+                ],
+                "correctIndex": 1,
+                "explanation": "'with pytest.raises(ValueError):' passes if and only if ValueError is raised inside the block."
+            }
+        ],
+        "codingChallenge": {
+            "id": "d28-code",
+            "title": "Cadence 100-Point Habit Scoring Engine",
+            "difficulty": "Hard",
+            "problemStatement": "Write `compute_daily_score(tasks: list[dict], max_points: int = 100) -> dict` where each task has `'current'`, `'target'`, and `'points_per_unit'`. Cap each task's earned points at `target * points_per_unit`, sum all tasks, round to nearest int, cap total at `max_points`, and return `{'points': int, 'percent': int, 'band': str}` where band is `'TARGET MET'` (>=80%), `'MODERATE'` (>=50%), else `'NEEDS WORK'`.",
+            "exampleInput": "[{'current': 4, 'target': 3, 'points_per_unit': 10}, {'current': 2, 'target': 4, 'points_per_unit': 15}]",
+            "exampleOutput": "{'points': 60, 'percent': 60, 'band': 'MODERATE'}",
+            "constraints": [
+                "Ignore negative current values by clamping at 0."
+            ],
+            "starterCode": "def compute_daily_score(tasks: list[dict], max_points: int = 100) -> dict:\n    # Implement exact Cadence scoring logic\n    pass",
+            "referenceSolution": "def compute_daily_score(tasks: list[dict], max_points: int = 100) -> dict:\n    raw = 0.0\n    for t in tasks:\n        cur = max(0.0, float(t['current']))\n        tgt = float(t['target'])\n        ppu = float(t['points_per_unit'])\n        raw += min(cur, tgt) * ppu\n    points = min(round(raw), max_points)\n    percent = min(round((points / max_points) * 100), 100) if max_points > 0 else 0\n    band = 'TARGET MET' if percent >= 80 else ('MODERATE' if percent >= 50 else 'NEEDS WORK')\n    return {'points': points, 'percent': percent, 'band': band}",
+            "expectedComplexity": "Time: O(n) | Space: O(1)"
+        }
+    }
+]

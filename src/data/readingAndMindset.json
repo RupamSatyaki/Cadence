@@ -1,0 +1,43 @@
+{
+    "id": "routine-reading-mindset",
+    "title": "Reading & Deep Reflection",
+    "category": "Growth",
+    "description": "Book reading pages aur daily mindset journal",
+    "totalPossiblePoints": 100,
+    "tasks": [
+        {
+            "id": "rm-1",
+            "title": "Book Pages Read",
+            "type": "meter",
+            "unit": "pages",
+            "stepOptions": [
+                5,
+                10,
+                15
+            ],
+            "target": 25,
+            "current": 0,
+            "pointsPerUnit": 2,
+            "note": "Non-fiction ya technical book reading"
+        },
+        {
+            "id": "rm-2",
+            "title": "Key Insight from Today",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 30,
+            "placeholder": "Book ka sabse impactful idea yahan likhein...",
+            "note": "Apne shabdon mein summary likhein"
+        },
+        {
+            "id": "rm-3",
+            "title": "No Phone Before Sleep",
+            "type": "checklist",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 20,
+            "note": "Sone se 30 mins pehle screen off"
+        }
+    ]
+}

@@ -1,0 +1,60 @@
+{
+    "id": "roadmap-aptitude-nqt",
+    "title": "Quantitative Aptitude Sprint",
+    "category": "Exam Prep",
+    "description": "Percentages, Profit-Loss aur Mensuration speed practice",
+    "totalPossiblePoints": 100,
+    "tasks": [
+        {
+            "id": "apt-1",
+            "title": "Quantitative Questions",
+            "type": "meter",
+            "unit": "questions",
+            "stepOptions": [
+                5,
+                10,
+                20
+            ],
+            "target": 40,
+            "current": 0,
+            "pointsPerUnit": 1.25,
+            "note": "40 mixed questions daily target"
+        },
+        {
+            "id": "apt-2",
+            "title": "Topic Practiced Today",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 25,
+            "note": "Apna primary topic select karein",
+            "options": [
+                {
+                    "id": "apt-opt-1",
+                    "label": "Mensuration (2D & 3D)",
+                    "points": 25
+                },
+                {
+                    "id": "apt-opt-2",
+                    "label": "Profit, Loss & Discount",
+                    "points": 25
+                },
+                {
+                    "id": "apt-opt-3",
+                    "label": "Percentages & Ratios",
+                    "points": 20
+                }
+            ]
+        },
+        {
+            "id": "apt-3",
+            "title": "Shortcut Trick Note",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 25,
+            "placeholder": "Aaj ka best formula ya calculation trick note karein...",
+            "note": "Quick revision ke liye apna formula likhein"
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+{
+    "id": "routine-daily-workout",
+    "title": "Daily Fitness Routine",
+    "category": "Fitness",
+    "description": "Rozana ka basic bodyweight aur cardio workout plan",
+    "totalPossiblePoints": 100,
+    "tasks": [
+        {
+            "id": "wo-1",
+            "title": "Pushups",
+            "type": "counter",
+            "unit": "sets",
+            "repsPerUnit": 15,
+            "target": 3,
+            "current": 0,
+            "pointsPerUnit": 10,
+            "note": "15 reps x 3 sets"
+        },
+        {
+            "id": "wo-2",
+            "title": "Squats",
+            "type": "counter",
+            "unit": "sets",
+            "repsPerUnit": 20,
+            "target": 3,
+            "current": 0,
+            "pointsPerUnit": 10,
+            "note": "20 reps x 3 sets"
+        },
+        {
+            "id": "wo-3",
+            "title": "Morning Running",
+            "type": "timer",
+            "unit": "minutes",
+            "target": 20,
+            "current": 0,
+            "pointsPerUnit": 1.5,
+            "note": "20 mins steady pace"
+        },
+        {
+            "id": "wo-4",
+            "title": "Stretching & Cool Down",
+            "type": "checklist",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 10,
+            "note": "Full body stretch after workout"
+        }
+    ]
+}

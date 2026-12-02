@@ -1,0 +1,349 @@
+{
+    "id": "ultimate-365-life-mastery",
+    "schemaVersion": 2,
+    "deprecatedTaskIds": [
+        "u365-study-hrs",
+        "u365-screen-breakdown"
+    ],
+    "title": "365-Day Life Mastery Engine",
+    "category": "All-In-One",
+    "description": "56-column daily execution system: Fitness, Auto-Calc Study Window, Meals, Screen Audit & Expense Ledger.",
+    "totalPossiblePoints": 100,
+    "rules": [
+        {
+            "id": "rule-fitness-sweep",
+            "ifSection": "Fitness",
+            "condition": "all_complete",
+            "deltaPoints": 3,
+            "reason": "Full Fitness Protocol Sweep (+3 bonus pts)"
+        },
+        {
+            "id": "rule-cutoff-miss",
+            "ifTaskId": "u365-screen-cutoff",
+            "condition": "incomplete",
+            "deltaPoints": -3,
+            "reason": "Missed 11:30 PM Screen Cutoff (-3 pts)"
+        }
+    ],
+    "dashboardConfig": {
+        "layoutOrder": [
+            "kpi_grid",
+            "area_overview",
+            "donut_ring",
+            "weekly_bars",
+            "milestone_list"
+        ],
+        "primaryMetricLabel": "Daily Score",
+        "secondaryMetricLabel": "Milestones",
+        "weeklyTrend": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "weeklyLabels": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "Today"
+        ],
+        "ringCenterLabel": "PTS"
+    },
+    "tasks": [
+        {
+            "id": "u365-run-km",
+            "section": "Fitness",
+            "title": "Running & Cardio Distance",
+            "type": "meter",
+            "unit": "km",
+            "stepOptions": [
+                0.5,
+                1,
+                3
+            ],
+            "target": 3,
+            "current": 0,
+            "pointsPerUnit": 3.34,
+            "note": "Log distance in km (Target: 3.0 km = 10 pts)."
+        },
+        {
+            "id": "u365-run-timing",
+            "section": "Fitness",
+            "title": "Run Timing & Status",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 0,
+            "note": "Select session window or scheduled rest day",
+            "options": [
+                {
+                    "id": "run-morning",
+                    "label": "Morning Run (Completed)",
+                    "points": 0
+                },
+                {
+                    "id": "run-evening",
+                    "label": "Evening Run (Completed)",
+                    "points": 0
+                },
+                {
+                    "id": "run-rest",
+                    "label": "Scheduled Rest Day",
+                    "points": 0
+                }
+            ]
+        },
+        {
+            "id": "u365-pushups",
+            "section": "Fitness",
+            "title": "Push-ups Protocol",
+            "type": "counter",
+            "unit": "sets",
+            "repsPerUnit": 15,
+            "target": 3,
+            "current": 0,
+            "pointsPerUnit": 3.33,
+            "note": "3 sets x 15 reps = 45 total reps (10 pts)"
+        },
+        {
+            "id": "u365-squats",
+            "section": "Fitness",
+            "title": "Bodyweight Squats",
+            "type": "counter",
+            "unit": "sets",
+            "repsPerUnit": 20,
+            "target": 3,
+            "current": 0,
+            "pointsPerUnit": 3.33,
+            "note": "3 sets x 20 reps = 60 total reps (10 pts)"
+        },
+        {
+            "id": "u365-study-window",
+            "section": "Deep Work",
+            "title": "Focused Study Window (Auto-Calc)",
+            "type": "time_range",
+            "unit": "hrs",
+            "startTime": "",
+            "endTime": "",
+            "target": 3.5,
+            "current": 0,
+            "pointsPerUnit": 3.43,
+            "note": "Enter 24h Start & End time (e.g., 06:00 to 09:35 = 3.58 hrs, 12 pts)"
+        },
+        {
+            "id": "u365-topic-code-summary",
+            "section": "Deep Work",
+            "title": "Core Topic Mastered & Code Summary",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 8,
+            "placeholder": "Core topics mastered + built projects/code summary...",
+            "note": "Document mastered concepts and code implementation (8 pts)"
+        },
+        {
+            "id": "u365-github-proof",
+            "section": "Deep Work",
+            "title": "GitHub Commit / Proof URL",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 5,
+            "placeholder": "https://github.com/username/repo/commit/...",
+            "note": "Paste verified GitHub commit link or deliverable proof (5 pts)"
+        },
+        {
+            "id": "u365-water",
+            "section": "Health & Diet",
+            "title": "Daily Water Intake",
+            "type": "meter",
+            "unit": "L",
+            "stepOptions": [
+                0.5,
+                1,
+                4
+            ],
+            "target": 4,
+            "current": 0,
+            "pointsPerUnit": 1.5,
+            "note": "Target: 4.0 Liters daily hydration (6 pts)"
+        },
+        {
+            "id": "u365-diet-quality",
+            "section": "Health & Diet",
+            "title": "Diet Quality Status",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 4,
+            "note": "Rate overall daily nutrition discipline (4 pts)",
+            "options": [
+                {
+                    "id": "diet-clean",
+                    "label": "Clean Diet (100% Whole / Home Food)",
+                    "points": 4
+                },
+                {
+                    "id": "diet-cheat",
+                    "label": "Cheat Meal (Controlled)",
+                    "points": 2
+                },
+                {
+                    "id": "diet-junk",
+                    "label": "Unplanned Junk / Overeating",
+                    "points": 0
+                }
+            ]
+        },
+        {
+            "id": "u365-meal-log",
+            "section": "Health & Diet",
+            "title": "Breakfast, Lunch & Dinner Log",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 2,
+            "placeholder": "Breakfast: ... | Lunch: ... | Dinner: ...",
+            "note": "Record exact meals eaten across Breakfast, Lunch & Dinner (2 pts)"
+        },
+        {
+            "id": "u365-sleep",
+            "section": "Health & Diet",
+            "title": "Sleep Duration & Recovery",
+            "type": "meter",
+            "unit": "hrs",
+            "stepOptions": [
+                0.5,
+                1,
+                6.5
+            ],
+            "target": 6.5,
+            "current": 0,
+            "pointsPerUnit": 1.54,
+            "note": "Target: >= 6.5 hrs quality sleep (10 pts)"
+        },
+        {
+            "id": "u365-screen-cutoff",
+            "section": "Screen & Discipline",
+            "title": "11:30 PM Absolute Screen Cutoff",
+            "type": "checklist",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 5,
+            "note": "Zero phone or laptop screen usage after 11:30 PM (5 pts)"
+        },
+        {
+            "id": "u365-screen-audit",
+            "section": "Screen & Discipline",
+            "title": "Screen Time Category Audit",
+            "type": "screen_audit",
+            "unit": "hrs",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 5,
+            "primaryFocusApp": "",
+            "subMetrics": [
+                {
+                    "id": "scr-learn",
+                    "label": "Learning Screen",
+                    "minutes": 0,
+                    "productive": true
+                },
+                {
+                    "id": "scr-dev",
+                    "label": "Coding / Dev",
+                    "minutes": 0,
+                    "productive": true
+                },
+                {
+                    "id": "scr-social",
+                    "label": "Social Media",
+                    "minutes": 0,
+                    "productive": false
+                },
+                {
+                    "id": "scr-ott",
+                    "label": "Chilling / OTT",
+                    "minutes": 0,
+                    "productive": false
+                },
+                {
+                    "id": "scr-music",
+                    "label": "Music / Pods",
+                    "minutes": 0,
+                    "productive": true
+                }
+            ],
+            "note": "Log minutes per category and primary focus app (5 pts)"
+        },
+        {
+            "id": "u365-expense-ledger",
+            "section": "Finance & Audit",
+            "title": "Daily Expense Ledger (UPI & Cash)",
+            "type": "expense",
+            "unit": "INR",
+            "target": 500,
+            "current": 0,
+            "pointsPerUnit": 5,
+            "expenseCategories": [
+                "Food/Dining",
+                "Grocery",
+                "Learning/Tools",
+                "Travel",
+                "Personal",
+                "Other/Bills"
+            ],
+            "paymentModes": [
+                "UPI",
+                "Cash",
+                "Card"
+            ],
+            "entries": [],
+            "note": "Log every expense item, category, and UPI/Cash mode (Budget <= ₹500 = 5 pts)"
+        },
+        {
+            "id": "u365-money-source",
+            "section": "Finance & Audit",
+            "title": "Primary Money Source & Budget Status",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 2,
+            "note": "Verify funding source for today's expenses (2 pts)",
+            "options": [
+                {
+                    "id": "src-self",
+                    "label": "Self / Own Earnings (Controlled Budget)",
+                    "points": 2
+                },
+                {
+                    "id": "src-allowance",
+                    "label": "Family / Allowance (Controlled Budget)",
+                    "points": 2
+                },
+                {
+                    "id": "src-over",
+                    "label": "Over Budget / Unplanned Spend",
+                    "points": 0
+                }
+            ]
+        },
+        {
+            "id": "u365-reflection-confidence",
+            "section": "Finance & Audit",
+            "title": "Confidence Score (1-10) & Tomorrow Priority",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 3,
+            "placeholder": "Confidence: 9/10 | Key Win: ... | Tomorrow's #1 Priority: ...",
+            "note": "Rate daily confidence (1-10) and define tomorrow's top execution target (3 pts)"
+        }
+    ]
+}

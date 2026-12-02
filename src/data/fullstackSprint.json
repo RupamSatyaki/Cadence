@@ -1,0 +1,55 @@
+{
+    "id": "roadmap-fullstack-sprint",
+    "title": "Fullstack Build Sprint",
+    "category": "Development",
+    "description": "React Native, Node.js aur API integration milestones",
+    "totalPossiblePoints": 100,
+    "tasks": [
+        {
+            "id": "fs-1",
+            "title": "Deep Coding Timer",
+            "type": "timer",
+            "unit": "minutes",
+            "target": 90,
+            "current": 0,
+            "pointsPerUnit": 0.5,
+            "note": "90 mins uninterrupted dev session"
+        },
+        {
+            "id": "fs-2",
+            "title": "Stack Layer Worked On",
+            "type": "choice",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 25,
+            "note": "Aaj kis part par zyada kaam hua?",
+            "options": [
+                {
+                    "id": "fs-opt-1",
+                    "label": "Frontend UI & Animations",
+                    "points": 25
+                },
+                {
+                    "id": "fs-opt-2",
+                    "label": "Backend API & Database",
+                    "points": 25
+                },
+                {
+                    "id": "fs-opt-3",
+                    "label": "Debugging & Optimization",
+                    "points": 20
+                }
+            ]
+        },
+        {
+            "id": "fs-3",
+            "title": "Feature / Bug Log",
+            "type": "note",
+            "target": 1,
+            "current": 0,
+            "pointsPerUnit": 30,
+            "placeholder": "Kaun sa component ya endpoint complete hua?",
+            "note": "Changelog entry add karein"
+        }
+    ]
+}
